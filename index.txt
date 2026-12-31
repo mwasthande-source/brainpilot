@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool28</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0B1D3A!important;color:#fff}
+.wrap{background:#0B1D3A;min-height:100vh;padding:16px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:30px;font-weight:900;color:#fff}.logo span{color:#FF9F1C}
+.pro{background:#FF9F1C;color:#000;padding:9px 12px;border-radius:20px;font-weight:800;border:0}
+h2{color:#fff;margin:18px 0 6px}.sub{color:#C7D3E8;font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#13294B;border:1px solid #2A4A73;border-radius:16px;padding:16px;min-height:105px}
+.tag{display:inline-block;background:#FF9F1C;color:#000;font-weight:900;padding:5px 9px;border-radius:8px;margin-bottom:8px}
+.card h3{color:#fff;font-size:15px}.card p{color:#C7D3E8;font-size:11px;margin-top:4px}
+.page{display:none}.active{display:block}
+.back{background:#1E3A5F;color:#fff;border:0;padding:9px 14px;border-radius:10px}
+.qbox{background:#13294B;padding:16px;border-radius:14px;margin:14px 0}
+.opt{background:#1E3A5F;color:#fff;padding:12px;margin:8px 0;border-radius:10px}
+.correct{background:#1DB954!important}.wrong{background:#E63946!important}
+.btn{background:#FF9F1C;color:#000;padding:13px;border:0;border-radius:10px;width:100%;font-weight:900}
+.lesson{background:#13294B;padding:14px;border-radius:12px;margin:10px 0;color:#E6EEF9;line-height:1.5;font-size:13px}
+textarea{width:100%;padding:12px;border-radius:10px;margin:10px 0}
+</style></head><body><div class="wrap">
+<div id="home" class="page active">
+<div class="header"><div class="logo">T<span>28</span></div><button class="pro" onclick="buyPro()">GO PRO - KSH 499</button></div>
+<h2>Learn. Practice. Earn Skills.</h2><p class="sub">KCPE - KCSE - ICDL - Typing - AI - CV - Driving</p>
+<div class="grid">
+<div class="card" onclick="openPage('quiz')"><span class="tag">KCPE</span><h3>KCPE / KPSEA</h3><p>Class 5-8 Maths Eng Sci</p></div>
+<div class="card" onclick="openPage('quiz')"><span class="tag">KCSE</span><h3>KCSE</h3><p>Form 1-4 Past Papers</p></div>
+<div class="card" onclick="openPage('icdl')"><span class="tag">PC</span><h3>ICDL</h3><p>Computer Skills</p></div>
+<div class="card" onclick="openPage('typing')"><span class="tag">TYPE</span><h3>Typing Tutor</h3><p>Lessons + Speed Test</p></div>
+<div class="card" onclick="openPage('quiz')"><span class="tag">GK</span><h3>General Knowledge</h3><p>Fun Quiz Daily</p></div>
+<div class="card" onclick="openPage('ai')"><span class="tag">AI PRO</span><h3>AI Skills</h3><p>Prompts and Jobs</p></div>
+<div class="card" onclick="openPage('cv')"><span class="tag">CV PRO</span><h3>CV + Interview</h3><p>Get a Job Faster</p></div>
+<div class="card" onclick="openPage('driving')"><span class="tag">CAR PRO</span><h3>Driving Theory</h3><p>NTSA Road Signs</p></div>
+</div><p class="sub" style="margin-top:16px;text-align:center">Free: 5 questions/day - PRO: Unlimited, No Ads</p></div>
+<div id="quiz" class="page"><button class="back" onclick="goHome()">Back</button><h2>Quiz Practice</h2><div class="qbox"><p id="q"></p><div id="opts"></div><p id="msg"></p></div><button class="btn" onclick="nextQ()">Next Question</button></div>
+<div id="icdl" class="page"><button class="back" onclick="goHome()">Back</button><h2>ICDL</h2><div class="lesson"><b>Word:</b> Bold, tables, save as PDF.<br><b>Excel:</b> =SUM(A1:A10), AVERAGE, charts.<br><b>Email:</b> Send, attach file, stay safe online.</div></div>
+<div id="typing" class="page"><button class="back" onclick="goHome()">Back</button><h2>Typing Speed Test</h2><div class="qbox"><p id="tt">The quick brown fox jumps over the lazy dog. Practice makes perfect in Kenya.</p><textarea id="ti" rows="3" placeholder="Type here" oninput="checkType()"></textarea><p>WPM: <b id="wpm">0</b></p></div><div class="lesson">Home row: A S D F - J K L ;<br>Practice: asdf jkl; asdf jkl;</div></div>
+<div id="ai" class="page"><button class="back" onclick="goHome()">Back</button><h2>AI Skills PRO</h2><div class="lesson">Good prompt: Act as my teacher. Explain photosynthesis for KCSE in simple English with 3 examples.<br><br>Never share password, ID or M-Pesa PIN with AI.</div><button class="btn" onclick="buyPro()">Unlock PRO - KSH 499</button></div>
+<div id="cv" class="page"><button class="back" onclick="goHome()">Back</button><h2>CV + Interview PRO</h2><div class="lesson"><b>NAME</b><br>Phone - Email - Location<br><br>Skills: Word, Excel, Typing, AI Skills<br>Education: KCSE, your school, year</div><button class="btn" onclick="buyPro()">Unlock PRO - KSH 499</button></div>
+<div id="driving" class="page"><button class="back" onclick="goHome()">Back</button><h2>Driving Theory PRO</h2><div class="lesson">Red octagon: STOP<br>Triangle: Warning<br>Blue circle: Must do<br>Red circle: Prohibited</div></div>
+</div>
+<script>
+function openPage(id){var p=document.querySelectorAll('.page');for(var i=0;i<p.length;i++)p[i].classList.remove('active');document.getElementById(id).classList.add('active');if(id=='quiz')showQ();}
+function goHome(){openPage('home');}
+function buyPro(){alert('PRO: KSH 499 one time via Google Play. Demo unlocked.');}
+var qs=[{q:'What is 12 x 8?',o:['84','96','108','88'],a:1},{q:'Capital city of Kenya?',o:['Mombasa','Kisumu','Nairobi','Nakuru'],a:2},{q:'Solve 2x + 5 = 15, x = ?',o:['4','5','6','10'],a:1},{q:'Chemical symbol for water?',o:['CO2','O2','H2O','NaCl'],a:2},{q:'Fastest land animal?',o:['Lion','Cheetah','Horse','Gazelle'],a:1},{q:'Tallest mountain in Africa?',o:['Mt Kenya','Mt Kilimanjaro','Mt Elgon','Mt Ruwenzori'],a:1},{q:'In Excel, sum formula is?',o:['=SUM(A1:A10)','=ADD(A1)','SUM+','=TOTAL'],a:0},{q:'Red octagon road sign means?',o:['Go','Stop','Slow','Turn'],a:1}];
+var qi=0;
+function showQ(){var x=qs[qi%qs.length];document.getElementById('q').innerText=x.q;var h='';for(var i=0;i<x.o.length;i++){h+='<div class="opt" onclick="ans('+i+',this)">'+x.o[i]+'</div>';}document.getElementById('opts').innerHTML=h;document.getElementById('msg').innerText='';}
+function ans(i,el){var x=qs[qi%qs.length];if(i==x.a){el.classList.add('correct');document.getElementById('msg').innerText='Correct! +10 points';}else{el.classList.add('wrong');document.getElementById('msg').innerText='Wrong. Correct: '+x.o[x.a];}}
+function nextQ(){qi++;showQ();}
+var st=null;function checkType(){if(!st)st=Date.now();var v=document.getElementById('ti').value;var mins=(Date.now()-st)/60000;if(mins<0.01)mins=0.01;var words=v.trim().split(' ').length;document.getElementById('wpm').innerText=Math.round(words/mins);}
+</script></body></html>
